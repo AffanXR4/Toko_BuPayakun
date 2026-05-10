@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Online - Toko Bu Payakun</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f8fdf9; color: #333; }
+
+        nav {
+            background: #1a5c2a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo { color: white; font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+        .nav-logo span { color: #f9c74f; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a { color: #cde8d4; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: #f9c74f; }
+
+        .page-header {
+            background: linear-gradient(135deg, #1a5c2a, #2d9e4f);
+            color: white;
+            text-align: center;
+            padding: 50px 2rem;
+        }
+        .page-header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .page-header p { opacity: 0.85; font-size: 1rem; }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 0 1.5rem 60px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 2.5rem;
+        }
+
+        .form-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a5c2a;
+            border-left: 4px solid #1a5c2a;
+            padding-left: 0.75rem;
+            margin: 2rem 0 1.2rem;
+        }
+        .form-section-title:first-child { margin-top: 0; }
+
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.4rem;
+        }
+        .form-group label span { color: #e53e3e; }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #1a5c2a;
+            box-shadow: 0 0 0 3px rgba(26,92,42,0.1);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 90px; }
+
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .produk-list { display: flex; flex-direction: column; gap: 0.8rem; }
+
+        .produk-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 80px;
+            gap: 0.8rem;
+            align-items: center;
+            background: #f8fdf9;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #e2f0e6;
+        }
+
+        .produk-item select,
+        .produk-item input {
+            margin: 0;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-hapus {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+        .btn-hapus:hover { background: #fecaca; }
+
+        .btn-tambah {
+            background: #e8f5ec;
+            color: #1a5c2a;
+            border: 1.5px dashed #1a5c2a;
+            padding: 0.7rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+        .btn-tambah:hover { background: #d1ead8; }
+
+        .pengiriman-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .pengiriman-option {
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            text-align: center;
+        }
+
+        .pengiriman-option input[type="radio"] { display: none; }
+
+        .pengiriman-option.selected {
+            border-color: #1a5c2a;
+            background: #f0faf3;
+        }
+
+        .pengiriman-option .opt-icon { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        .pengiriman-option h4 { font-size: 0.95rem; color: #1a5c2a; }
+        .pengiriman-option p { font-size: 0.8rem; color: #888; }
+
+        .error { color: #dc2626; font-size: 0.8rem; margin-top: 0.3rem; display: none; }
+
+        .btn-submit {
+            width: 100%;
+            background: #1a5c2a;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-submit:hover { background: #145222; transform: translateY(-2px); }
+        .btn-submit:disabled { background: #9ca3af; cursor: not-allowed; transform: none; }
+
+        .notification {
+            display: none;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .notification.success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+        .notification.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        footer {
+            background: #1a5c2a;
+            color: #cde8d4;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+        footer span { color: #f9c74f; font-weight: 700; }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .pengiriman-options { grid-template-columns: 1fr; }
+            .produk-item { grid-template-columns: 1fr 80px 40px; }
+            .nav-links { display: none; }
+            .form-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">🛒 Toko <span>Kelontong</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#produk">Produk</a></li>
+            <li><a href="index.html#promo">Promo</a></li>
+            <li><a href="pesan.html" class="active">Pesan Online</a></li>
+            <li><a href="index.html#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <div class="page-header">
+        <h1>🛍️ Pesan Online</h1>
+        <p>Isi form di bawah, pesanan Anda akan segera kami proses</p>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+
+            <div id="notification" class="notification"></div>
+
+            <form id="orderForm" novalidate>
+
+                <!-- DATA PEMESAN -->
+                <div class="form-section-title">👤 Data Pemesan</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Lengkap <span>*</span></label>
+                        <input type="text" id="nama" placeholder="Contoh: Budi Santoso">
+                        <div class="error" id="errNama">Nama wajib diisi</div>
+                    </div>
+                    <div class="form-group">
+                        <label>No. WhatsApp <span>*</span></label>
+                        <input type="tel" id="whatsapp" placeholder="Contoh: 08123456789">
+                        <div class="error" id="errWa">Nomor WhatsApp wajib diisi</div>
+                    </div>
+                </div>
+
+                <!-- PESANAN -->
+                <div class="form-section-title">🛒 Pesanan</div>
+
+                <div class="produk-list" id="produkList">
+                    <div class="produk-item">
+                        <select class="produk-nama">
+                            <option value="">Pilih Produk</option>
+                            <option>Beras 5kg</option>
+                            <option>Minyak Goreng 1L</option>
+                            <option>Gula Pasir 1kg</option>
+                            <option>Mie Instan</option>
+                            <option>Telur 1kg</option>
+                            <option>Sabun Mandi</option>
+                            <option>Deterjen 1kg</option>
+                            <option>Air Mineral 600ml</option>
+                            <option>Snack Keripik</option>
+                            <option>Lainnya</option>
+                        </select>
+                        <input type="number" class="produk-qty" min="1" placeholder="Qty" value="1">
+                        <button type="button" class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+                    </div>
+                </div>
+                <div class="error" id="errProduk">Pilih minimal 1 produk</div>
+                <button type="button" class="btn-tambah" onclick="tambahProduk()">+ Tambah Produk</button>
+
+                <div class="form-group" style="margin-top:1.2rem">
+                    <label>Catatan Tambahan</label>
+                    <textarea id="catatan" placeholder="Contoh: minta plastik terpisah, atau ada produk khusus yang dicari..."></textarea>
+                </div>
+
+                <!-- PENGIRIMAN -->
+                <div class="form-section-title">🚚 Metode Pengambilan</div>
+
+                <div class="pengiriman-options">
+                    <label class="pengiriman-option selected" onclick="pilihPengiriman(this)">
+                        <input type="radio" name="pengiriman" value="ambil" checked>
+                        <div class="opt-icon">🏪</div>
+                        <h4>Ambil Sendiri</h4>
+                        <p>Langsung ke toko</p>
+                    </label>
+                    <label class="pengiriman-option" onclick="pilihPengiriman(this)">
+                        <input type="radio" name="pengiriman" value="antar">
+                        <div class="opt-icon">🛵</div>
+                        <h4>Diantar</h4>
+                        <p>Area sekitar toko</p>
+                    </label>
+                </div>
+
+                <div class="form-group" id="alamatGroup" style="display:none; margin-top:1rem">
+                    <label>Alamat Pengiriman <span>*</span></label>
+                    <textarea id="alamat" placeholder="Tulis alamat lengkap Anda..."></textarea>
+                    <div class="error" id="errAlamat">Alamat wajib diisi jika memilih diantar</div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    📩 Kirim Pesanan via WhatsApp
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span>Toko Bu Payakun</span>. Semua hak dilindungi.</p>
+    </footer>
+
+    <script>
+        const NOMOR_WA_TOKO = '+6287844012246'; // Ganti dengan nomor WA toko
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzl9echKdtbjfPo6DytQ1gA4q13UPNIYwgDX1YU_CuGSIJ0oiUZ5qdkkKyV4ymPjkKKBQ/exec';
+
+        function tambahProduk() {
+            const list = document.getElementById('produkList');
+            const item = document.createElement('div');
+            item.className = 'produk-item';
+            item.innerHTML = `
+                <select class="produk-nama">
+                    <option value="">Pilih Produk</option>
+                    <option>Beras 5kg</option>
+                    <option>Minyak Goreng 1L</option>
+                    <option>Gula Pasir 1kg</option>
+                    <option>Mie Instan</option>
+                    <option>Telur 1kg</option>
+                    <option>Sabun Mandi</option>
+                    <option>Deterjen 1kg</option>
+                    <option>Air Mineral 600ml</option>
+                    <option>Snack Keripik</option>
+                    <option>Lainnya</option>
+                </select>
+                <input type="number" class="produk-qty" min="1" placeholder="Qty" value="1">
+                <button type="button" class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+            `;
+            list.appendChild(item);
+        }
+
+        function hapusProduk(btn) {
+            const list = document.getElementById('produkList');
+            if (list.children.length > 1) {
+                btn.closest('.produk-item').remove();
+            }
+        }
+
+        function pilihPengiriman(el) {
+            document.querySelectorAll('.pengiriman-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            const val = el.querySelector('input').value;
+            document.getElementById('alamatGroup').style.display = val === 'antar' ? 'block' : 'none';
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!validasi()) return;
+
+            const nama = document.getElementById('nama').value.trim();
+            const wa = document.getElementById('whatsapp').value.trim();
+            const catatan = document.getElementById('catatan').value.trim();
+            const pengiriman = document.querySelector('input[name="pengiriman"]:checked').value;
+            const alamat = document.getElementById('alamat').value.trim();
+
+           // Kumpulkan produk (versi rapi)
+const items = document.querySelectorAll('.produk-item');
+let arrProduk = [];
+ 
+items.forEach((item) => {
+    const nama_produk = item.querySelector('.produk-nama').value;
+    const qty = item.querySelector('.produk-qty').value;
+
+    if (nama_produk) {
+        arrProduk.push(`${nama_produk} x${qty}`);
+    }
+});
+
+const produkFix = arrProduk.map((p, i) => `${i + 1}. ${p}`).join('\n');
+
+            // Buat pesan WhatsApp
+            let pesan = `*PESANAN BARU - Toko Bu Payakun*\n\n`;
+            pesan += `*Nama:* ${nama}\n`;
+            pesan += `*WhatsApp:* ${wa}\n\n`;
+            pesan += `*Pesanan:*\n${produkFix}\n`;
+            pesan += `*Pengiriman:* ${pengiriman === 'antar' ? 'Diantar' : 'Ambil Sendiri'}\n`;
+            if (pengiriman === 'antar') pesan += `*Alamat:* ${alamat}\n`;
+            if (catatan) pesan += `*Catatan:* ${catatan}\n`;
+            pesan += `\nTerima kasih!`;
+
+            const url = `https://wa.me/${NOMOR_WA_TOKO}?text=${encodeURIComponent(pesan)}`;
+
+            // Kumpulkan data untuk spreadsheet
+            const dataPesanan = {
+                tanggal: new Date().toLocaleString('id-ID'),
+                nama: nama,
+                whatsapp: wa,
+                produk: produkFix,
+                pengiriman: pengiriman === 'antar' ? 'Diantar' : 'Ambil Sendiri',
+                alamat: alamat || '-',
+                catatan: catatan || '-'
+            };
+
+            // Kirim ke Spreadsheet via URL params (paling reliable untuk Apps Script)
+            if (SCRIPT_URL && SCRIPT_URL !== 'GANTI_DENGAN_URL_APPS_SCRIPT') {
+                const params = new URLSearchParams({
+                    tanggal: dataPesanan.tanggal,
+                    nama: dataPesanan.nama,
+                    whatsapp: dataPesanan.whatsapp,
+                    produk: dataPesanan.produk,
+                    pengiriman: dataPesanan.pengiriman,
+                    alamat: dataPesanan.alamat,
+                    catatan: dataPesanan.catatan
+                });
+                const img = new Image();
+                img.src = SCRIPT_URL + '?' + params.toString();
+            }
+
+            // Buka WhatsApp
+            window.open(url, '_blank');
+
+            tampilNotifikasi('Pesanan berhasil dikirim! Anda akan diarahkan ke WhatsApp. ✅', 'success');
+            this.reset();
+            document.querySelectorAll('.pengiriman-option').forEach((o, i) => {
+                o.classList.toggle('selected', i === 0);
+            });
+            document.getElementById('alamatGroup').style.display = 'none';
+            // Reset ke 1 produk item
+            const list = document.getElementById('produkList');
+            while (list.children.length > 1) list.lastChild.remove();
+        });
+
+        function validasi() {
+            let valid = true;
+
+            const nama = document.getElementById('nama').value.trim();
+            const wa = document.getElementById('whatsapp').value.trim();
+            const pengiriman = document.querySelector('input[name="pengiriman"]:checked').value;
+            const alamat = document.getElementById('alamat').value.trim();
+
+            setError('errNama', !nama);
+            if (!nama) valid = false;
+
+            setError('errWa', !wa);
+            if (!wa) valid = false;
+
+            // Cek minimal 1 produk dipilih
+            const items = document.querySelectorAll('.produk-nama');
+            const adaProduk = Array.from(items).some(s => s.value !== '');
+            setError('errProduk', !adaProduk);
+            if (!adaProduk) valid = false;
+
+            if (pengiriman === 'antar') {
+                setError('errAlamat', !alamat);
+                if (!alamat) valid = false;
+            }
+
+            return valid;
+        }
+
+        function setError(id, show) {
+            document.getElementById(id).style.display = show ? 'block' : 'none';
+        }
+
+        function tampilNotifikasi(pesan, tipe) {
+            const el = document.getElementById('notification');
+            el.textContent = pesan;
+            el.className = `notification ${tipe}`;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 5000);
+        }
+    </script>
+</body>
+</html>

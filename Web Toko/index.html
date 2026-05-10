@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Bu Payakun - Kelontong Lengkap & Murah</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #1a5c2a;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-logo span { color: #f9c74f; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cde8d4;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: #f9c74f; }
+        .nav-links a.active { color: #f9c74f; font-weight: 700; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                        url(Foto/Toko.jpeg) center/cover no-repeat;
+            color: white;
+            padding: 100px 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: #f9c74f;
+            color: #1a5c2a;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+        /* KEUNGGULAN */
+        .keunggulan {
+            background: #f8fdf9;
+            padding: 70px 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a5c2a;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-sub {
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .keunggulan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .keunggulan-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+
+        .keunggulan-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .keunggulan-card h3 { color: #1a5c2a; margin-bottom: 0.5rem; }
+        .keunggulan-card p { font-size: 0.9rem; color: #666; }
+
+        /* PRODUK */
+        .produk {
+            padding: 70px 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .produk-card {
+            background: white;
+            border: 1px solid #e8f5ec;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .produk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(26,92,42,0.12);
+        }
+
+        .produk-card .emoji { font-size: 3rem; margin-bottom: 0.8rem; }
+        .produk-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+        .produk-card h4 { color: #1a5c2a; font-weight: 600; margin-bottom: 0.3rem; }
+        .produk-card p { font-size: 0.8rem; color: #888; }
+
+        /* PROMO */
+        .promo {
+            background: linear-gradient(135deg, #f9c74f, #f4a261);
+            padding: 60px 2rem;
+            text-align: center;
+        }
+
+        .promo h2 { font-size: 2rem; font-weight: 800; color: #1a5c2a; margin-bottom: 0.5rem; }
+        .promo p { color: #2d5a1b; margin-bottom: 2rem; font-size: 1.1rem; }
+
+        /* TESTIMONI */
+        .testimoni {
+            background: #f8fdf9;
+            padding: 70px 2rem;
+            text-align: center;
+        }
+
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 2rem auto 0;
+        }
+
+        .testimoni-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+            text-align: left;
+        }
+
+        .stars { color: #f9c74f; font-size: 1.1rem; margin-bottom: 0.8rem; }
+        .testimoni-card p { color: #555; font-style: italic; margin-bottom: 1rem; font-size: 0.95rem; }
+        .testimoni-card .nama { font-weight: 700; color: #1a5c2a; font-size: 0.9rem; }
+
+        /* KONTAK */
+        .kontak {
+            padding: 70px 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .kontak-box {
+            background: white;
+            border: 1px solid #e8f5ec;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            margin-top: 2rem;
+        }
+
+        .kontak-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            text-align: left;
+        }
+
+        .kontak-item:last-child { border-bottom: none; }
+        .kontak-item .icon { font-size: 1.8rem; }
+        .kontak-item h4 { font-size: 0.85rem; color: #888; }
+        .kontak-item p { color: #333; font-weight: 600; }
+
+        /* FOOTER */
+        footer {
+            background: #1a5c2a;
+            color: #cde8d4;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer span { color: #f9c74f; font-weight: 700; }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">🛒 Toko <span>Kelontong</span></div>
+        <ul class="nav-links">
+            <li><a href="#produk">Produk</a></li>
+            <li><a href="#promo">Promo</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="pesan.html" style="color:#f9c74f; font-weight:700;">🛍️ Pesan Online</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>🏪 Toko Bu Payakun</h1>
+        <p>Lengkap, Murah, dan Dekat di Hati — Kebutuhan Sehari-hari Tersedia di Sini</p>
+        <div class="hero-btns">
+            <a href="#produk" class="btn-primary">Lihat Produk</a>
+            <a href="#kontak" class="btn-outline">Hubungi Kami</a>
+        </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="keunggulan">
+        <h2 class="section-title">Kenapa Pilih Kami?</h2>
+        <p class="section-sub">Kami hadir untuk memudahkan kebutuhan harian Anda</p>
+        <div class="keunggulan-grid">
+            <div class="keunggulan-card">
+                <div class="icon">💰</div>
+                <h3>Harga Terjangkau</h3>
+                <p>Harga bersahabat tanpa mengorbankan kualitas produk</p>
+            </div>
+            <div class="keunggulan-card">
+                <div class="icon">📦</div>
+                <h3>Stok Lengkap</h3>
+                <p>Ribuan produk tersedia dari sembako hingga kebutuhan rumah</p>
+            </div>
+            <div class="keunggulan-card">
+                <div class="icon">⚡</div>
+                <h3>Belanja Cepat</h3>
+                <p>Proses belanja mudah dan tidak perlu antri lama</p>
+            </div>
+            <div class="keunggulan-card">
+                <div class="icon">😊</div>
+                <h3>Pelayanan Ramah</h3>
+                <p>Kami siap melayani dengan senyum setiap hari</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="produk" id="produk">
+        <h2 class="section-title">Kategori Produk</h2>
+        <p class="section-sub">Temukan semua kebutuhan Anda di sini</p>
+        <div class="produk-grid">
+            <div class="produk-card">
+                <img src="Foto/Sembako.jpg" alt="Sembako">
+                <h4>Sembako</h4>
+                <p>Beras, minyak, gula, tepung</p>
+            </div>
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=400" alt="Makanan Kaleng">
+                <h4>Makanan Kaleng</h4>
+                <p>Sarden, kornet, kacang</p>
+            </div>
+            <div class="produk-card">
+                <img src="Foto/Mie Instan.jpeg" alt="Mie & Bumbu">
+                <h4>Mie & Bumbu</h4>
+                <p>Mie instan, bumbu masak</p>
+            </div>
+            <div class="produk-card">
+                <img src="Foto/Minuman.jpg" alt="Minuman">
+                <h4>Minuman</h4>
+                <p>Air mineral, teh, kopi, jus</p>
+            </div>
+            <div class="produk-card">
+                <img src="Foto/Perlengkapan Mandi.jpeg" alt="Kebersihan">
+                <h4>Kebersihan</h4>
+                <p>Sabun, sampo, deterjen</p>
+            </div>
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400" alt="Snack">
+                <h4>Snack</h4>
+                <p>Biskuit, keripik, permen</p>
+            </div>
+            <div class="produk-card">
+                <img src="Foto/Peralatan Rumah.jpg" alt="Peralatan Rumah">
+                <h4>Peralatan Rumah</h4>
+                <p>Sapu, pel, ember</p>
+            </div>
+            <div class="produk-card">
+                <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?w=400" alt="Produk Segar">
+                <h4>Produk Segar</h4>
+                <p>Telur, tahu, tempe</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMO -->
+    <section class="promo" id="promo">
+        <h2>🎉 Promo Hari Ini!</h2>
+        <p>Belanja di atas Rp 100.000 gratis 1 mie instan. Berlaku setiap hari!</p>
+        <a href="#kontak" class="btn-primary">Tanya Promo Lainnya</a>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section class="testimoni" id="testimoni">
+        <h2 class="section-title">Kata Pelanggan Kami</h2>
+        <p class="section-sub">Kepuasan pelanggan adalah prioritas kami</p>
+        <div class="testimoni-grid">
+            <div class="testimoni-card">
+                <div class="stars">★★★★★</div>
+                <p>"Tokonya lengkap banget, harga juga murah. Tiap hari belanja di sini!"</p>
+                <div class="nama">— Ibu Sari, Pelanggan Setia</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="stars">★★★★★</div>
+                <p>"Pelayanannya ramah, barangnya fresh. Paling suka beli telur di sini."</p>
+                <div class="nama">— Pak Budi, Warga Sekitar</div>
+            </div>
+            <div class="testimoni-card">
+                <div class="stars">★★★★☆</div>
+                <p>"Stoknya lengkap, jarang kehabisan. Recommended buat belanja harian!"</p>
+                <div class="nama">— Mbak Rina, Pelanggan Baru</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="kontak" id="kontak">
+        <h2 class="section-title">Temukan Kami</h2>
+        <p class="section-sub">Kami buka setiap hari Senin - Sabtu untuk melayani Anda</p>
+        <div class="kontak-box">
+            <div class="kontak-item">
+                <div class="icon">📍</div>
+                <div>
+                    <h4>Alamat</h4>
+                    <p>Jl. Darmo Indah Selatan VII HH 48, Tandes, Surabaya,</p>
+                    <p>Jawa Timur 60188</p>
+                </div>
+            </div>
+            <div class="kontak-item">
+                <div class="icon">📞</div>
+                <div>
+                    <h4>Telepon / WhatsApp</h4>
+                    <p>0878-4401-2246</p>
+                </div>
+            </div>
+            <div class="kontak-item">
+                <div class="icon">⏰</div>
+                <div>
+                    <h4>Jam Buka</h4>
+                    <p>Senin - Jumat</p>
+                    <p>06.00 sampai 20.00 WIB</p>
+                    <p>Sabtu</p>
+                    <p>08.00 sampai 20.00 WIB</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 <span>Toko Bu Payakun</span>. Semua hak dilindungi.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Melayani dengan sepenuh hati 🌿</p>
+    </footer>
+
+</body>
+</html>
+ 
